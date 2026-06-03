@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+        background-image: initial;
+        background-position-x: initial;
+        background-position-y: initial;
+        background-size: initial;
+        background-repeat: initial;
+        background-attachment: initial;
+        background-origin: initial;
+        background-clip: initial;
+        background-color: rgb(233, 233, 239);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: rgb(34, 34, 34);
+      }
+
+      .slide {
+        width: 297mm;
+        height: 210mm;
+        margin-top: 16px;
+        margin-right: auto;
+        margin-bottom: 16px;
+        margin-left: auto;
+        background-image: initial;
+        background-position-x: initial;
+        background-position-y: initial;
+        background-size: initial;
+        background-repeat: initial;
+        background-attachment: initial;
+        background-origin: initial;
+        background-clip: initial;
+        background-color: rgb(255, 255, 255);
+        position: relative;
+        overflow-x: hidden;
+        overflow-y: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 24mm;
+        padding-right: 24mm;
+        padding-bottom: 24mm;
+        padding-left: 24mm;
+        box-shadow: rgba(0, 0, 0, 0.15) 0px 6px 24px;
+      }
+
+      .slide .num {
+        position: absolute;
+        bottom: 12mm;
+        right: 16mm;
+        font-size: 12px;
+        color: rgb(170, 170, 170);
+      }
+
+      .slide .kicker {
+        color: rgb(108, 92, 231);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .slide h1 {
+        font-size: 56px;
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 16px;
+        margin-left: 0px;
+        line-height: 1.1;
+      }
+
+      .slide h2 {
+        font-size: 40px;
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 24px;
+        margin-left: 0px;
+        line-height: 1.15;
+      }
+
+      .slide p {
+        font-size: 20px;
+        line-height: 1.6;
+        color: rgb(85, 85, 85);
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 12px;
+        margin-left: 0px;
+        max-width: 70ch;
+      }
+
+      .cover {
+        background-image: linear-gradient(135deg, rgb(108, 92, 231) 0%, rgb(72, 52, 176) 100%);
+        background-position-x: initial;
+        background-position-y: initial;
+        background-size: initial;
+        background-repeat: initial;
+        background-attachment: initial;
+        background-origin: initial;
+        background-clip: initial;
+        background-color: initial;
+        color: rgb(255, 255, 255);
+        justify-content: center;
+      }
+
+      .cover .kicker {
+        color: rgb(214, 207, 251);
+      }
+
+      .cover h1 {
+        font-size: 72px;
+      }
+
+      .cover p {
+        color: rgb(230, 226, 251);
+        font-size: 24px;
+      }
+
+      .cover .num {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .bullets {
+        list-style-position: initial;
+        list-style-image: initial;
+        list-style-type: none;
+        padding-top: 0px;
+        padding-right: 0px;
+        padding-bottom: 0px;
+        padding-left: 0px;
+        margin-top: 8px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+      }
+
+      .bullets li {
+        font-size: 22px;
+        padding-top: 14px;
+        padding-right: 0px;
+        padding-bottom: 14px;
+        padding-left: 40px;
+        position: relative;
+        color: rgb(51, 51, 51);
+        border-bottom-width: 1px;
+        border-bottom-style: solid;
+        border-bottom-color: rgb(240, 240, 240);
+      }
+
+      .bullets li::before {
+        content: "→";
+        position: absolute;
+        left: 0px;
+        color: rgb(108, 92, 231);
+        font-weight: 700;
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 28px;
+        column-gap: 28px;
+        margin-top: 16px;
+      }
+
+      .card {
+        border-top-width: 1px;
+        border-right-width: 1px;
+        border-bottom-width: 1px;
+        border-left-width: 1px;
+        border-top-style: solid;
+        border-right-style: solid;
+        border-bottom-style: solid;
+        border-left-style: solid;
+        border-top-color: rgb(238, 238, 238);
+        border-right-color: rgb(238, 238, 238);
+        border-bottom-color: rgb(238, 238, 238);
+        border-left-color: rgb(238, 238, 238);
+        border-image-source: initial;
+        border-image-slice: initial;
+        border-image-width: initial;
+        border-image-outset: initial;
+        border-image-repeat: initial;
+        border-top-left-radius: 14px;
+        border-top-right-radius: 14px;
+        border-bottom-right-radius: 14px;
+        border-bottom-left-radius: 14px;
+        padding-top: 28px;
+        padding-right: 28px;
+        padding-bottom: 28px;
+        padding-left: 28px;
+      }
+
+      .card .icon {
+        width: 56px;
+        height: 56px;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        border-bottom-left-radius: 12px;
+        background-image: initial;
+        background-position-x: initial;
+        background-position-y: initial;
+        background-size: initial;
+        background-repeat: initial;
+        background-attachment: initial;
+        background-origin: initial;
+        background-clip: initial;
+        background-color: rgb(240, 238, 252);
+        color: rgb(108, 92, 231);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin-bottom: 16px;
+      }
+
+      .card h3 {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 8px;
+        margin-left: 0px;
+        font-size: 22px;
+      }
+
+      .card p {
+        font-size: 16px;
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 40px;
+        column-gap: 40px;
+        margin-top: 24px;
+      }
+
+      .stat .big {
+        font-size: 64px;
+        font-weight: 800;
+        color: rgb(108, 92, 231);
+        line-height: 1;
+      }
+
+      .stat .label {
+        font-size: 18px;
+        color: rgb(102, 102, 102);
+        margin-top: 8px;
+      }
+
+      .closing {
+        background-image: initial;
+        background-position-x: initial;
+        background-position-y: initial;
+        background-size: initial;
+        background-repeat: initial;
+        background-attachment: initial;
+        background-origin: initial;
+        background-clip: initial;
+        background-color: rgb(29, 26, 58);
+        color: rgb(255, 255, 255);
+        text-align: center;
+        align-items: center;
+      }
+
+      .closing h2 {
+        font-size: 52px;
+      }
+
+      .closing p {
+        color: rgb(185, 180, 230);
+        font-size: 22px;
+      }
+
+      .closing .num {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      @media print {
+        body {
+          background-image: initial;
+          background-position-x: initial;
+          background-position-y: initial;
+          background-size: initial;
+          background-repeat: initial;
+          background-attachment: initial;
+          background-origin: initial;
+          background-clip: initial;
+          background-color: rgb(255, 255, 255);
+        }
+
+        .slide {
+          margin-top: 0px;
+          margin-right: 0px;
+          margin-bottom: 0px;
+          margin-left: 0px;
+          box-shadow: none;
+          break-after: page;
+        }
+      }
+
+    </style>
+  </head>
+
+  <body>
+
+    <body>
+      <section class="slide cover">
+        <div class="kicker">Product Deck</div>
+        <h1 id="ipai">AdaIR Kits</h1>
+        <p>The drag-and-drop kit for building beautiful pages — fast.</p><span class="num">01</span>
+      </section><!-- Slide 2: Problem -->
+      <section class="slide">
+        <div class="kicker">The Problem</div>
+        <h2>Building pages still takes too long</h2>
+        <ul class="bullets">
+          <li>Teams wait days on developers for simple landing pages</li>
+          <li>Designs drift from code once handed off</li>
+          <li>Tweaking copy or layout means another deploy cycle</li>
+        </ul><span class="num">02</span>
+      </section><!-- Slide 3: Solution / Features -->
+      <section class="slide">
+        <div class="kicker">The Solution</div>
+        <h2>Everything you need to ship</h2>
+        <div class="cols">
+          <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Lightning fast</h3>
+            <p>Optimized markup and minimal CSS load instantly on any device.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Fully customizable</h3>
+            <p>Edit text, swap colors, and rearrange blocks visually.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📱</div>
+            <h3>Responsive</h3>
+            <p>Every layout adapts smoothly from desktop to mobile.</p>
+          </div>
+        </div><span class="num">03</span>
+      </section><!-- Slide 4: Stats -->
+      <section class="slide">
+        <div class="kicker">By the Numbers</div>
+        <h2 id="ifdiwb">Results teams see with AdaIR Kits</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="big">10×</div>
+            <div class="label">Faster page launches</div>
+          </div>
+          <div class="stat">
+            <div class="big">0</div>
+            <div class="label">Lines of code required</div>
+          </div>
+          <div class="stat">
+            <div class="big">5k+</div>
+            <div class="label">Creators building today</div>
+          </div>
+        </div><span class="num">04</span>
+      </section><!-- Slide 5: Closing -->
+      <section class="slide closing">
+        <h2>Ready to launch?</h2>
+        <p>Start building with AdaIR Kit today.</p><span class="num">05</span>
+      </section>
+    </body>
+  </body>
+
+</html>
